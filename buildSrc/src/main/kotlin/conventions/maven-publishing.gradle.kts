@@ -18,12 +18,12 @@ publishing {
     pom {
       name.convention("xxh3kt")
       description.convention("XXH3-128 checksums for Kotlin.")
-      url.convention("https://github.com/adamko-dev/xxh3-kt")
+      url.convention("https://github.com/adamko-dev/xxh3kt")
 
       scm {
-        connection.convention("scm:git:https://github.com/adamko-dev/xxh3-kt")
-        developerConnection.convention("scm:git:https://github.com/adamko-dev/xxh3-kt")
-        url.convention("https://github.com/adamko-dev/xxh3-kt")
+        connection.convention("scm:git:https://github.com/adamko-dev/xxh3kt")
+        developerConnection.convention("scm:git:https://github.com/adamko-dev/xxh3kt")
+        url.convention("https://github.com/adamko-dev/xxh3kt")
       }
 
       licenses {
