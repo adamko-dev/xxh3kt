@@ -1,0 +1,48 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, wasmJs, wasmWasi]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <dev.adamko.xxh3kt:xxh3kt>
+sealed interface dev.adamko.xxh3kt/Xxh3ChecksumBuilder : dev.adamko.xxh3kt/Xxh3DslScope { // dev.adamko.xxh3kt/Xxh3ChecksumBuilder|null[0]
+    abstract fun checksum(kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ...) // dev.adamko.xxh3kt/Xxh3ChecksumBuilder.checksum|checksum(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    abstract fun checksum(kotlin/Long) // dev.adamko.xxh3kt/Xxh3ChecksumBuilder.checksum|checksum(kotlin.Long){}[0]
+    abstract fun checksum(kotlin/String) // dev.adamko.xxh3kt/Xxh3ChecksumBuilder.checksum|checksum(kotlin.String){}[0]
+}
+
+sealed interface dev.adamko.xxh3kt/Xxh3DslScope // dev.adamko.xxh3kt/Xxh3DslScope|null[0]
+
+final class dev.adamko.xxh3kt/Xxh3Builder : dev.adamko.xxh3kt/Xxh3DslScope { // dev.adamko.xxh3kt/Xxh3Builder|null[0]
+    final var seed // dev.adamko.xxh3kt/Xxh3Builder.seed|{}seed[0]
+        final fun <get-seed>(): kotlin/Long // dev.adamko.xxh3kt/Xxh3Builder.seed.<get-seed>|<get-seed>(){}[0]
+        final fun <set-seed>(kotlin/Long) // dev.adamko.xxh3kt/Xxh3Builder.seed.<set-seed>|<set-seed>(kotlin.Long){}[0]
+}
+
+sealed class dev.adamko.xxh3kt/Xxh3 { // dev.adamko.xxh3kt/Xxh3|null[0]
+    final val seed // dev.adamko.xxh3kt/Xxh3.seed|{}seed[0]
+        final fun <get-seed>(): kotlin/Long // dev.adamko.xxh3kt/Xxh3.seed.<get-seed>|<get-seed>(){}[0]
+
+    final fun digestChecksum(dev.adamko.xxh3kt/Xxh3ChecksumBuilder): kotlin/String // dev.adamko.xxh3kt/Xxh3.digestChecksum|digestChecksum(dev.adamko.xxh3kt.Xxh3ChecksumBuilder){}[0]
+    final fun newChecksumBuilder(): dev.adamko.xxh3kt/Xxh3ChecksumBuilder // dev.adamko.xxh3kt/Xxh3.newChecksumBuilder|newChecksumBuilder(){}[0]
+    final inline fun buildChecksum(kotlin/Function1<dev.adamko.xxh3kt/Xxh3ChecksumBuilder, kotlin/Unit>): kotlin/String // dev.adamko.xxh3kt/Xxh3.buildChecksum|buildChecksum(kotlin.Function1<dev.adamko.xxh3kt.Xxh3ChecksumBuilder,kotlin.Unit>){}[0]
+    open fun equals(kotlin/Any?): kotlin/Boolean // dev.adamko.xxh3kt/Xxh3.equals|equals(kotlin.Any?){}[0]
+    open fun hashCode(): kotlin/Int // dev.adamko.xxh3kt/Xxh3.hashCode|hashCode(){}[0]
+    open fun toString(): kotlin/String // dev.adamko.xxh3kt/Xxh3.toString|toString(){}[0]
+
+    final object Default : dev.adamko.xxh3kt/Xxh3 // dev.adamko.xxh3kt/Xxh3.Default|null[0]
+}
+
+final fun (dev.adamko.xxh3kt/Xxh3).dev.adamko.xxh3kt/hash(kotlin/ByteArray): kotlin/String // dev.adamko.xxh3kt/hash|hash@dev.adamko.xxh3kt.Xxh3(kotlin.ByteArray){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/Boolean) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.Boolean){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/Byte) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.Byte){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/Double) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.Double){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/Float) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.Float){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/Int) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.Int){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/Short) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.Short){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/UByte) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.UByte){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/UInt) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.UInt){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/ULong) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.ULong){}[0]
+final fun (dev.adamko.xxh3kt/Xxh3ChecksumBuilder).dev.adamko.xxh3kt/checksum(kotlin/UShort) // dev.adamko.xxh3kt/checksum|checksum@dev.adamko.xxh3kt.Xxh3ChecksumBuilder(kotlin.UShort){}[0]
+final fun dev.adamko.xxh3kt/Xxh3(kotlin/Function1<dev.adamko.xxh3kt/Xxh3Builder, kotlin/Unit>): dev.adamko.xxh3kt/Xxh3 // dev.adamko.xxh3kt/Xxh3|Xxh3(kotlin.Function1<dev.adamko.xxh3kt.Xxh3Builder,kotlin.Unit>){}[0]
