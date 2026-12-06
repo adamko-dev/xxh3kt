@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1438" height="480" viewBox="0 0 899 300">
+  <title>xxh3kt</title>
+  <defs>
+    <style>
+      @font-face {
+        font-family: 'JetBrains Mono';
+        src: url(data:font/woff2;base64,d09GMgABAAAAAAPMAA8AAAAAB1AAAAN1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbHhwoBmA/U1RBVF4AXBEICoMYglYLEAABNgIkAxAEIAWFAAcgG/sFyASe5/W+zn3JKG+kdZZQBvxjVYsOVGVVMCsxB9fURelwWB860Cn997ZbZGAUVSJFUyTONjHeYl6FX5OPmVGNAP6ooGBgSqjBoma7DBg0YgK+mN+8rgugjKkRBYUrQ3OSSvIIFF2Qw6ZyZAFeoGapKdgyPMRJPO2kT1qBHznMBpQbzM+PgC/6nGH9gNPYVBh//98C46+0sJH1T++CaqQeoLCN1xDNvnWoCMcQNEiVp2eU9O1KZklSjgQhNCIS7wnFlQQPnAK2KzFlAajjaUdeIfFuOQuSKqphkFBpMgQCOzztjU17MsimhIrJdudPum/cG+5Kd7k7351TscuqFMR1CYrB55M1cNqmSmFdBwJTcptB2S9iGkZUQFi0rb0CzOQAr9Rsf+2l8bd0k+l39ezbKMuYfseadQulvbTSk/WUqdYki4BZd8SwRGMBty01TWt0jKMnLl0ZsXx1FOAvWLYqcsmK8AlJs+7cET3ttp59V2T6HcuSyf4SwASZfRum3brlPNjyIK5ti+693ebdWhD7wNmfGdag78hBA8cneaYUORnde/Xp1KXPwD7xJDxwlmetf5F+2OtYncz1X7O/kTF41PCB/VePW73aWf1o3KP+vXssG0e7s9UPWlk5O7POd258Pit3Z+ZBfaZaVum+rEtDunyqKtuH7dcvuUPHuN5OzwEDevbqP7hbh179+/ca7uzf1WTcTOfscZ1aWpjYoXenuJQOSwV/F/qS6mQ+qj42KyGoxzdfw3j3Nv3wxrZV4aEH1z7/6vr/lrnI+EvAe4vpI8EctBXM3b+6/ptvLtqwO2oKDrEk0Jl2DDpGy/nIYfLYjzcUjCZD/izbPLN5yKPHpVWKCDUlFFEEiokY9OAcYtKCNYgX1ZmBeNOMKbpAOlHPLN1YI/GE2VyNBOGPhU3B4hyMI59ckshjKCVCP4dMUpiMp5xOBiVuawkFFNON1uJcMSkUkUkBJRTTCgczyaG/yKeIdFozmkGMYBgeSuhHEUlkkkcxI8lHBH6nJePwkE4pOSRRxCQ8kmqA+lW0aUcramor+lS329KQ3VHB1F1CP38knffIDdxhZX/yKaBy6szCUEOFNu5mbCaQgQd7yKfGUEQ+WXhIqRruS+kCU0tHgWY3WexwOpk/K0tJphUpmzWvdQeLtp4uNH24SJ11PbQ7qN0W) format('woff2');
+      }
+    </style>
+  </defs>
+  <rect width="100%" height="100%" fill="black" />
+  <svg xmlns="http://www.w3.org/2000/svg" x="39" y="39" width="222" height="222" viewBox="0 0 222 222">
+    <title>xxh3kt</title>
+    <defs>
+      <filter id="tile-0"><feColorMatrix type="hueRotate" values="58" /></filter>
+      <filter id="tile-1"><feColorMatrix type="hueRotate" values="12" /></filter>
+      <filter id="tile-2"><feColorMatrix type="hueRotate" values="3" /></filter>
+      <filter id="tile-3"><feColorMatrix type="hueRotate" values="55" /></filter>
+      <filter id="tile-4"><feColorMatrix type="hueRotate" values="-50" /></filter>
+      <filter id="tile-5"><feColorMatrix type="hueRotate" values="-33" /></filter>
+      <filter id="tile-6"><feColorMatrix type="hueRotate" values="46" /></filter>
+      <filter id="tile-7"><feColorMatrix type="hueRotate" values="56" /></filter>
+      <filter id="tile-8"><feColorMatrix type="hueRotate" values="32" /></filter>
+      <filter id="tile-9"><feColorMatrix type="hueRotate" values="42" /></filter>
+      <filter id="tile-10"><feColorMatrix type="hueRotate" values="-11" /></filter>
+      <filter id="tile-11"><feColorMatrix type="hueRotate" values="-22" /></filter>
+      <filter id="tile-12"><feColorMatrix type="hueRotate" values="-53" /></filter>
+      <filter id="tile-13"><feColorMatrix type="hueRotate" values="28" /></filter>
+      <filter id="tile-14"><feColorMatrix type="hueRotate" values="24" /></filter>
+      <filter id="tile-15"><feColorMatrix type="hueRotate" values="28" /></filter>
+      <clipPath id="tiles"><rect x="6" y="6" width="210" height="210" rx="4" /></clipPath>
+    </defs>
+    <rect width="222" height="222" fill="#1c1830" rx="10" />
+    <g clip-path="url(#tiles)">
+      <rect x="6" y="6" width="48" height="48" fill="#7f52ff" filter="url(#tile-0)" />
+      <rect x="60" y="6" width="48" height="48" fill="#7f52ff" filter="url(#tile-1)" />
+      <rect x="114" y="6" width="48" height="48" fill="#7f52ff" filter="url(#tile-2)" />
+      <rect x="168" y="6" width="48" height="48" fill="#7f52ff" filter="url(#tile-3)" />
+      <rect x="6" y="60" width="48" height="48" fill="#7f52ff" filter="url(#tile-4)" />
+      <rect x="60" y="60" width="48" height="48" fill="#7f52ff" filter="url(#tile-5)" />
+      <rect x="114" y="60" width="48" height="48" fill="#7f52ff" filter="url(#tile-6)" />
+      <rect x="168" y="60" width="48" height="48" fill="#7f52ff" filter="url(#tile-7)" />
+      <rect x="6" y="114" width="48" height="48" fill="#7f52ff" filter="url(#tile-8)" />
+      <rect x="60" y="114" width="48" height="48" fill="#7f52ff" filter="url(#tile-9)" />
+      <rect x="114" y="114" width="48" height="48" fill="#7f52ff" filter="url(#tile-10)" />
+      <rect x="168" y="114" width="48" height="48" fill="#7f52ff" filter="url(#tile-11)" />
+      <rect x="6" y="168" width="48" height="48" fill="#7f52ff" filter="url(#tile-12)" />
+      <rect x="60" y="168" width="48" height="48" fill="#7f52ff" filter="url(#tile-13)" />
+      <rect x="114" y="168" width="48" height="48" fill="#7f52ff" filter="url(#tile-14)" />
+      <rect x="168" y="168" width="48" height="48" fill="#7f52ff" filter="url(#tile-15)" />
+    </g>
+  </svg>
+  
+  <text x="292" y="208" font-family="'JetBrains Mono', monospace" font-size="160" fill="white">xxh3kt</text>
+</svg>

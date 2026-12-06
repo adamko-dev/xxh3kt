@@ -1,4 +1,4 @@
-# xxh3kt
+<img src="docs/assets/xxh3kt-banner.svg" alt="xxh3kt" width="600">
 
 [XXH3-128](https://github.com/cyan4973/xxhash) checksums for Kotlin, implemented from the
 [xxHash specification](https://github.com/Cyan4973/xxHash/blob/dev/doc/xxhash_spec.md).
