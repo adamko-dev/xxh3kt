@@ -13,8 +13,10 @@ public final class dev/adamko/xxh3kt/ChecksumConversionsKt {
 
 public final class dev/adamko/xxh3kt/ChecksumFilesKt {
 	public static final fun checksumContent (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;)V
-	public static final fun checksumDirectoryContents (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;)V
-	public static synthetic fun checksumDirectoryContents$default (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static final fun checksumDirectoryContents (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;ILkotlin/jvm/functions/Function1;)V
+	public static final fun checksumDirectoryContents (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;Ljava/util/concurrent/Executor;ILkotlin/jvm/functions/Function1;)V
+	public static synthetic fun checksumDirectoryContents$default (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static synthetic fun checksumDirectoryContents$default (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;Ljava/util/concurrent/Executor;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public static final fun checksumFiles (Ldev/adamko/xxh3kt/Xxh3ChecksumBuilder;Ljava/nio/file/Path;Ljava/lang/Iterable;)V
 }
 

@@ -4,6 +4,7 @@ import dev.adamko.xxh3kt.internal.newReadBuffer
 import dev.adamko.xxh3kt.internal.update
 import java.nio.file.FileVisitResult
 import java.nio.file.Path
+import java.util.concurrent.Executor
 import kotlin.io.path.*
 
 /**
@@ -32,24 +33,77 @@ fun Xxh3ChecksumBuilder.checksumContent(path: Path) {
  * everything under it. Symbolic links are never followed or hashed, so [dir] itself mustn't be one: resolve it first,
  * e.g. with [Path.toRealPath].
  *
- * @throws IllegalArgumentException if [dir] isn't an existing directory, or is a symbolic link.
+ * [parallelism] is the number of threads that walk [dir] and read files. Files are still hashed in order on the
+ * calling thread, so the checksum doesn't depend on it. Above 1, [filter] is called from those threads, so it must be
+ * thread-safe. A directory with many small files, like `node_modules`, is several times faster with 8 threads, because
+ * most of the time goes to opening files, not hashing them.
+ *
+ * @throws IllegalArgumentException if [dir] isn't an existing directory, or is a symbolic link, or [parallelism] is
+ * less than 1.
  */
 fun Xxh3ChecksumBuilder.checksumDirectoryContents(
   dir: Path,
+  parallelism: Int = 1,
   filter: (relativePath: Path) -> Boolean = { true },
 ) {
-  checksumDirectoryContentsImpl(this, dir, filter)
+  checksumDirectoryContentsImpl(this, dir, parallelism, filter)
+}
+
+/**
+ * [checksumDirectoryContents], walking [dir] and reading files on [executor], with at most [parallelism] tasks on it at
+ * once. The checksum is the same as the sequential one. Use it to share a pool, or to use virtual threads, e.g.
+ * `Executors.newVirtualThreadPerTaskExecutor()`, or a coroutine dispatcher with `asExecutor()`.
+ *
+ * [parallelism] also bounds memory: each task reads at most a few MiB ahead. [filter] is called from [executor]'s
+ * threads, so it must be thread-safe.
+ *
+ * The calling thread blocks until the checksum is done, and tasks never wait for each other, so [executor] can have any
+ * number of threads. But don't call this from one of [executor]'s own threads if it has few: the call then holds a
+ * thread that the tasks need, and with a single thread, never finishes.
+ *
+ * [executor] isn't shut down.
+ *
+ * @throws IllegalArgumentException if [dir] isn't an existing directory, or is a symbolic link, or [parallelism] is
+ * less than 1.
+ */
+fun Xxh3ChecksumBuilder.checksumDirectoryContents(
+  dir: Path,
+  executor: Executor,
+  parallelism: Int,
+  filter: (relativePath: Path) -> Boolean = { true },
+) {
+  requireDirectory(dir)
+  require(parallelism >= 1) { "parallelism must be at least 1, but was $parallelism" }
+  checksumDirectoryContentsParallel(this, dir, executor, parallelism, filter)
+}
+
+private fun requireDirectory(dir: Path) {
+  require(dir.isDirectory()) { "$dir must be an existing directory" }
+  // The walk would visit the link itself, not its target, and hash no files.
+  require(!dir.isSymbolicLink()) { "$dir must not be a symbolic link" }
 }
 
 private fun checksumDirectoryContentsImpl(
   builder: Xxh3ChecksumBuilder,
   dir: Path,
-  filter: (relativePath: Path) -> Boolean = { true },
+  parallelism: Int,
+  filter: (relativePath: Path) -> Boolean,
 ) {
-  require(dir.isDirectory()) { "$dir must be an existing directory" }
-  // The walk would visit the link itself, not its target, and hash no files.
-  require(!dir.isSymbolicLink()) { "$dir must not be a symbolic link" }
+  requireDirectory(dir)
+  require(parallelism >= 1) { "parallelism must be at least 1, but was $parallelism" }
 
+  if (parallelism > 1) {
+    checksumDirectoryContentsParallel(builder, dir, parallelism, filter)
+  } else {
+    checksumDirectoryContentsSerial(builder, dir, filter)
+  }
+}
+
+private fun checksumDirectoryContentsSerial(
+  builder: Xxh3ChecksumBuilder,
+  dir: Path,
+  filter: (Path) -> Boolean
+) {
   // Links aren't followed: a link is visited with its own attributes, so it's never a regular file.
   val files = buildList {
     dir.visitFileTree {

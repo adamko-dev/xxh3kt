@@ -101,6 +101,116 @@ val ChecksumFilesTest by testSuite {
       actual shouldBe expected
     }
 
+    // Enough files for several batches, nested directories, and files big enough to be read in chunks.
+    test("parallel matches sequential") { tempDir ->
+      val dir = tempDir.resolve("dir")
+      repeat(600) { i ->
+        val file = dir.resolve("d${i % 5}/e${i % 3}/file$i.txt")
+        file.createParentDirectories()
+        file.writeText("content $i")
+      }
+      dir.resolve("big1.bin").writeBytes(ByteArray(3 * 1024 * 1024) { it.toByte() })
+      dir.resolve("d1/big2.bin").writeBytes(ByteArray(1024 * 1024 + 1) { (it * 7).toByte() })
+      // Read in chunks: one more byte than 2 chunks, and exactly 2 chunks.
+      dir.resolve("d2/chunked1.bin").writeBytes(ByteArray(8 * 1024 * 1024 + 1) { (it * 3).toByte() })
+      dir.resolve("d3/chunked2.bin").writeBytes(ByteArray(8 * 1024 * 1024) { (it * 5).toByte() })
+      dir.resolve("empty.txt").writeText("")
+
+      val expected = Xxh3.buildChecksum { checksumDirectoryContents(dir) }
+      listOf(2, 4, 16).forEach { parallelism ->
+        val actual = Xxh3.buildChecksum { checksumDirectoryContents(dir, parallelism) }
+        actual shouldBe expected
+      }
+    }
+
+    test("parallel filter rejecting a directory skips its files") { tempDir ->
+      val dir = tempDir.resolve("dir")
+      dir.resolve("build/nested").createDirectories()
+      dir.resolve("a.txt").writeText("a")
+      dir.resolve("build/out.txt").writeText("out")
+      dir.resolve("build/nested/deep.txt").writeText("deep")
+      dir.resolve("skip.log").writeText("log")
+
+      val filter = { path: java.nio.file.Path -> !path.startsWith("build") && path.toString() != "skip.log" }
+      val actual = Xxh3.buildChecksum { checksumDirectoryContents(dir, parallelism = 4, filter = filter) }
+      val expected = Xxh3.buildChecksum { checksumDirectoryContents(dir, filter = filter) }
+      actual shouldBe expected
+      actual shouldBe Xxh3.buildChecksum {
+        checksum(1L)
+        checksum("a.txt")
+        checksum("a")
+      }
+    }
+
+    test("parallel symlinks are not hashed", testConfig = symbolicLinkTestConfig) { tempDir ->
+      val target = tempDir.resolve("target")
+      target.resolve("inner").createDirectories()
+      target.resolve("inner/x.txt").writeText("x")
+      val dir = tempDir.resolve("dir").createDirectories()
+      dir.resolve("a.txt").writeText("a")
+      dir.resolve("file-link").createSymbolicLinkPointingTo(target.resolve("inner/x.txt"))
+      dir.resolve("dir-link").createSymbolicLinkPointingTo(target.resolve("inner"))
+
+      val actual = Xxh3.buildChecksum { checksumDirectoryContents(dir, parallelism = 4) }
+      val expected = Xxh3.buildChecksum { checksumDirectoryContents(dir) }
+      actual shouldBe expected
+    }
+
+    // Tasks never wait for each other, so a single thread is enough, even with more parallelism than threads.
+    test("executor with one thread matches sequential and isn't shut down") { tempDir ->
+      val dir = tempDir.resolve("dir")
+      repeat(600) { i ->
+        val file = dir.resolve("d${i % 5}/e${i % 3}/file$i.txt")
+        file.createParentDirectories()
+        file.writeText("content $i")
+      }
+      dir.resolve("big.bin").writeBytes(ByteArray(9 * 1024 * 1024) { it.toByte() })
+
+      val expected = Xxh3.buildChecksum { checksumDirectoryContents(dir) }
+      val executor = java.util.concurrent.Executors.newSingleThreadExecutor()
+      try {
+        val actual = Xxh3.buildChecksum { checksumDirectoryContents(dir, executor, parallelism = 8) }
+        actual shouldBe expected
+        executor.isShutdown shouldBe false
+      } finally {
+        executor.shutdownNow()
+      }
+    }
+
+    test("executor rejecting tasks throws") { tempDir ->
+      tempDir.resolve("a.txt").writeText("a")
+      val executor = java.util.concurrent.Executors.newSingleThreadExecutor()
+      executor.shutdown()
+      val _ = shouldThrow<java.util.concurrent.RejectedExecutionException> {
+        val _ = Xxh3.buildChecksum { checksumDirectoryContents(tempDir, executor, parallelism = 2) }
+      }
+    }
+
+    test("parallel read failure throws the read's exception") { tempDir ->
+      val dir = tempDir.resolve("dir").createDirectories()
+      dir.resolve("a.txt").writeText("a")
+      val unreadable = dir.resolve("b.txt")
+      unreadable.writeText("b")
+      // Root can read anything, so there's nothing to test.
+      if (!unreadable.toFile().setReadable(false) || unreadable.isReadable()) return@test
+      try {
+        val _ = shouldThrow<java.nio.file.AccessDeniedException> {
+          val _ = Xxh3.buildChecksum { checksumDirectoryContents(dir, parallelism = 4) }
+        }
+      } finally {
+        unreadable.toFile().setReadable(true)
+      }
+    }
+
+    test("parallelism below 1 throws") { tempDir ->
+      val e = shouldThrow<IllegalArgumentException> {
+        val _ = Xxh3.buildChecksum {
+          checksumDirectoryContents(tempDir, parallelism = 0)
+        }
+      }
+      e.message shouldBe "parallelism must be at least 1, but was 0"
+    }
+
     test("symlinks are not hashed", testConfig = symbolicLinkTestConfig) { tempDir ->
       val target = tempDir.resolve("target")
       target.resolve("inner").createDirectories()

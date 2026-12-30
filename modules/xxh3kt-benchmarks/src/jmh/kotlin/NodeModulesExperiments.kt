@@ -71,10 +71,16 @@ open class NodeModulesCostBenchmark {
     checksumDirectoryContents(dir)
   }
 
+  /** The library's checksum with 8 threads: the same checksum as [library]. */
+  @Benchmark
+  fun libraryParallel(): String = Xxh3.buildChecksum {
+    checksumDirectoryContents(dir, parallelism = 8)
+  }
+
   /** Skipping docs: `*.md`, LICENSE-like files, and docs, test and example directories. */
   @Benchmark
   fun libraryWithoutDocs(): String = Xxh3.buildChecksum {
-    checksumDirectoryContents(dir, ::isNotDocs)
+    checksumDirectoryContents(dir, filter = ::isNotDocs)
   }
 }
 
@@ -177,7 +183,7 @@ open class NodeModulesParallelBenchmark {
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 open class NodeModulesFastBenchmark {
-  @Param("4", "6", "8")
+  @Param("4", "8", "16", "32")
   @JvmField
   var threads: Int = 0
 

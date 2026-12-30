@@ -103,6 +103,8 @@ fun main() {
 }
 ```
 
+For directories with many small files, like `node_modules`, pass `parallelism` to walk the directory and read files on several threads, e.g. `checksumDirectoryContents(dir, parallelism = 8)`. Files are still hashed in order, so the checksum is the same. The filter is then called from several threads, so it must be thread-safe.
+
 `checksumFiles(baseDir, files)` hashes files that are already selected, like a Gradle `FileCollection`, in the same way.
 
 ## Matching xxhsum
