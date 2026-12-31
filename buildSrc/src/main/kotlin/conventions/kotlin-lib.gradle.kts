@@ -4,6 +4,8 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec
+import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsEnvSpec
 
 plugins {
   kotlin("multiplatform")
@@ -47,8 +49,7 @@ kotlin {
   }
   @OptIn(ExperimentalWasmDsl::class)
   wasmWasi {
-    // TODO Use wasmtime() once TestBalloon supports it. TestBalloon's test module only exports `_start`, but the
-    //  Kotlin Gradle plugin's wasmtime runner invokes `startUnitTests`.
+    // TODO https://github.com/infix-de/testBalloon/issues/118 Use wasmtime() once TestBalloon supports it.
     @Suppress("DEPRECATION")
     nodejs()
   }
@@ -64,12 +65,16 @@ kotlin {
     apiVersion = mainKotlinTarget
     languageVersion = apiVersion
   }
-  coreLibrariesVersion = mainKotlinTarget.version + ".0"
+  coreKotlinLibrariesVersion = mainKotlinTarget.version + ".0"
 }
 
 tasks.withType<Test>().configureEach {
   useJUnitPlatform()
 }
+
+// TODO Workaround KT-92513, remove when updated to 2.5.20-Beta2
+extensions.configure<NodeJsEnvSpec> { download = true }
+extensions.configure<WasmNodeJsEnvSpec> { download = true }
 
 plugins.withType<MavenPublishPlugin>().configureEach {
   kotlin {
