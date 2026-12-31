@@ -15,6 +15,7 @@ dependencyResolutionManagement {
 }
 
 plugins {
+  id("org.jetbrains.kotlin.ecosystem") version "2.5.20-Beta1"
   id("dev.adamko.gradle-kotlin-accessors") version "0.0.1"
 }
 

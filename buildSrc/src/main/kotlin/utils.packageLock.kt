@@ -71,7 +71,8 @@ private fun JsonObject.toPackageEntry(): PackageEntry =
   packageLockJson.decodeFromJsonElement(PackageEntry.serializer(), this)
 
 private fun PackageLock.withoutBuildDetails(): PackageLock {
-  val root = packages.getValue("")
+  // Without a root package the build details are already removed. The upgrade and store tasks can clean the same file.
+  val root = packages[""] ?: return this
   val projectPackages = projectPackages(packages, root.toPackageEntry().workspaces.toSet())
   val cleanedPackages = packages
     .filterKeys { path -> path in projectPackages }
